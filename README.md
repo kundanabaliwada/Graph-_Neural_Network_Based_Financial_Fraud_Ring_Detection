@@ -1,257 +1,333 @@
-# NeuroTrace
+# NeuroTrace – Graph Neural Network-Based Financial Fraud Ring Detection
 
-Graph Neural Network-Based Financial Fraud Ring Detection and Investigation Platform.
+An AI-powered financial fraud detection and investigation platform that uses Graph Neural Networks (GraphSAGE), Random Forest classification, and transaction network analysis to identify suspicious accounts and coordinated fraud rings.
 
-NeuroTrace models payment activity as a graph of accounts, devices, beneficiaries, and transactions. A GraphSAGE model scores account-level fraud risk, a Random Forest baseline is evaluated on the same held-out accounts, and investigators review alerts with graph evidence. Alerts are investigative leads. They are not determinations of guilt.
+## 1. Project Overview
 
-## What the demo covers
+NeuroTrace models financial transactions as a graph containing accounts, devices, beneficiaries, and transactions.
 
-1. Load the standard demo, the easier original preset, or upload a CSV.
-2. Train GraphSAGE or the baseline on labeled data, or score a new file with a saved run. A transaction recommendation is `Fraud detected. BLOCK.` at or above the operating threshold, `HOLD. The transaction requires manual investigation.` from the hold threshold up to that operating threshold, or `ALLOWED. The transaction is clear.` below the hold threshold. These sentences are review recommendations derived from account scores. The prototype does not stop a live payment.
-3. Inspect held-out precision, recall, F1, PR-AUC, ROC-AUC, Precision@K, confusion counts, curves, and hard-negative false positives. Scoring-only runs do not show those metrics.
-4. Move the risk threshold and watch precision and recall change. Ring holdout retrains both models with one fraud ring kept out of training.
-5. Review a ring case on one screen, follow the money path, and confirm or dismiss the ring with per-account overrides. Accounts without a ring stay on the alert list.
-6. A dismissed or confirmed alert, and its note, carries forward when the same transaction content is scored again. A different file shows the earlier review only as a hint.
-7. Review the audit history, the transaction monitor, and investigation-case status.
-8. Ask NeuroTrace AI about a stored account, ring, or the latest run. Without `LLM_API_KEY`, the assistant answers from stored results and built-in notes.
+It uses:
+- **GraphSAGE:** Learns relationships and behavioral patterns between connected accounts.
+- **Random Forest:** Provides a traditional machine learning baseline.
+- **Graph Analysis:** Identifies suspicious transaction relationships and potential fraud rings.
+- **Investigation Dashboard:** Helps investigators examine alerts, transaction paths, and supporting evidence.
+- **AI Assistant:** Provides explanations and information about stored accounts, rings, and detection results.
 
-## Architecture
+The platform is designed as a decision-support prototype. Its alerts are investigative leads, not proof of criminal activity.
 
-```mermaid
-flowchart LR
-  UI[React investigation UI] --> API[FastAPI]
-  API --> DB[(SQLite)]
-  API --> GEN[Synthetic generator]
-  API --> CSV[CSV validator]
-  GEN --> GRAPH[Heterogeneous graph]
-  CSV --> GRAPH
-  GRAPH --> PROJ[Account projection]
-  PROJ --> GNN[GraphSAGE]
-  PROJ --> BASE[Random Forest]
-  GNN --> ALERTS[Alerts and evidence]
-  BASE --> ALERTS
-  ALERTS --> UI
-```
+## 2. Key Features
+
+- Transaction dataset upload through CSV.
+- Synthetic financial fraud dataset generation.
+- Graph-based fraud detection using GraphSAGE.
+- Random Forest baseline comparison.
+- Account-level fraud risk scoring.
+- Fraud ring and suspicious relationship identification.
+- Transaction path and shared-device analysis.
+- Precision, Recall, F1-score, PR-AUC, and ROC-AUC evaluation.
+- Adjustable fraud detection thresholds.
+- Alert management and investigation workflow.
+- Audit history and investigation notes.
+- AI-powered investigation assistant.
+- Docker-based deployment support.
+
+## 3. Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, JavaScript, HTML, CSS |
+| Backend | Python, FastAPI |
+| Machine Learning | PyTorch, Scikit-learn |
+| Graph Learning | GraphSAGE, PyTorch Geometric |
+| Graph Analysis | NetworkX |
+| Database | SQLite, SQLAlchemy |
+| API Testing | FastAPI Swagger UI |
+| Deployment | Docker, Docker Compose |
+| Version Control | Git, GitHub |
+
+## 4. System Architecture
 
 ```mermaid
 flowchart TD
-  TX[Transactions] --> H[Account, device, beneficiary, transaction nodes]
-  H --> E[SENT, RECEIVED, USED_DEVICE, LINKED_BENEFICIARY, PARTICIPATED_IN]
-  H --> P[Account projection: transfer or shared device]
-  P --> S[GraphSAGE message passing]
-  TX --> F[Account features without labels]
-  F --> S
-  F --> B[Baseline classifier]
+    A[Transaction Dataset] --> B[Data Validation]
+    B --> C[Graph Construction]
+    C --> D[Feature Engineering]
+    D --> E[GraphSAGE Model]
+    D --> F[Random Forest Model]
+    E --> G[Fraud Risk Scoring]
+    F --> G
+    G --> H[Fraud Alerts]
+    H --> I[Investigation Dashboard]
+    I --> J[Investigation and Audit]
+    I --> K[AI Assistant]
 ```
 
-## Dataset schema
+## 5. Fraud Detection Workflow
 
-Required CSV columns:
+1. Upload a financial transaction dataset or load a synthetic dataset.
+2. Validate transaction records and required columns.
+3. Construct a graph representing accounts, transactions, devices, and beneficiaries.
+4. Extract behavioral and graph-based features.
+5. Train GraphSAGE and Random Forest models.
+6. Evaluate both models using held-out test data.
+7. Generate account-level fraud risk scores.
+8. Identify suspicious relationships and potential fraud rings.
+9. Display alerts and supporting graph evidence.
+10. Allow investigators to review, confirm, or dismiss alerts.
 
-- `transaction_id`
-- `timestamp`
-- `source_account`
-- `destination_account`
-- `amount`
+## 6. Machine Learning Methodology
+
+### GraphSAGE
+
+GraphSAGE is a Graph Neural Network technique that learns account representations by aggregating information from neighboring nodes.
+
+It helps identify suspicious patterns that may not be visible through individual transaction attributes alone.
+
+### Random Forest
+
+Random Forest is used as a traditional machine learning baseline. It learns patterns from engineered account-level features and provides a comparison against GraphSAGE.
+
+### Model Evaluation
+
+The project evaluates:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- PR-AUC
+- ROC-AUC
+- Precision@K
+- Confusion Matrix
+- False Positive Analysis
+
+Both models are evaluated using the same held-out accounts to make the comparison meaningful.
+
+## 7. Dataset Schema
+
+The application accepts CSV files containing the following required columns:
+
+| Column | Description |
+|---|---|
+| transaction_id | Unique transaction identifier |
+| timestamp | Transaction date and time |
+| source_account | Account initiating the transaction |
+| destination_account | Account receiving the transaction |
+| amount | Transaction amount |
 
 Optional columns:
 
-- `device_id` — if missing, NeuroTrace generates `DEV-DEFAULT-{source_account}`
-- `beneficiary_id` — if missing, NeuroTrace generates `BEN-DEFAULT-{destination_account}`
-- `channel` — defaults to `unknown`
-- `is_fraud` — evaluation label only. Missing values are not treated as negative labels.
+- `device_id`
+- `beneficiary_id`
+- `channel`
+- `is_fraud`
 
-Uploads are rejected when required columns are missing, amounts are not positive numbers, timestamps are invalid, or transaction ids are duplicated. The upload limit is 5 MB and 50,000 rows. Uploaded content is parsed as CSV and is never executed.
+The `is_fraud` column is used as an evaluation label, not as a model input.
 
-## Ground truth
+The demo dataset contains synthetic transactions and planted fraud-ring scenarios. These labels do not represent real-world banking accuracy.
 
-The demo generator is deterministic for a given seed. The default `standard` preset plants:
+## 8. Project Structure
 
-- ordinary retail accounts, including households that share a device and send each other ordinary payments
-- legitimate high-activity merchants, payroll accounts, and rent hubs, marked as hard negatives
-- payroll, rent splitting, group collections, and legitimate friend circles that reuse a similar transfer shape
-- coordinated rings of size 8, 6, 9, and 5. Two rings share devices and two do not. Mules rotate, transfers span more than one day, and amounts overlap ordinary payments
-
-The `easy` preset keeps the original generator: same-size rings, shared devices, and shorter transfer bursts.
-
-A transaction label `is_fraud=1` is assigned only to planted ring transfers. An account label is positive when that account sends or receives at least one planted fraud transaction. Hard-negative merchants and legitimate hubs stay labeled normal even if they receive ordinary cover payments. Labels, ring ids, and scenario names are not model features.
-
-These labels describe a simulation. They are not proof of criminality, and metrics on this dataset are not real-world banking accuracy.
-
-## Machine learning methodology
-
-GraphSAGE is implemented with PyTorch Geometric and performs actual training, validation, and inference. The baseline is a Random Forest on the same account features.
-
-Features include transaction counts, amounts, counterparties, devices, beneficiaries, timing, amount spread, 24-hour velocity, pass-through ratio, repeated counterparties, shared-beneficiary peers, device-reuse peers, and recent activity. They do not include fraud labels, ring ids, or scenario names. GraphSAGE sees transfer and shared-device edges. Class imbalance is handled with a positive-class weight for GraphSAGE and balanced Random Forest weights. The model versions are `graphsage-v2` and `random-forest-v2`. A run saved under an earlier version must be retrained.
-
-The heterogeneous evidence graph keeps four node types and directed typed edges. GraphSAGE runs on an account projection:
-
-- two accounts are linked if a transfer connects them
-- two accounts are linked if the same device originated payments for both, unless that device is a very large hub
-
-This conversion is documented because GraphSAGE expects a homogeneous graph. Device, beneficiary, and transaction nodes remain available in the explorer and in alert evidence.
-
-### Evaluation protocol
-
-- Account labels are split into train, validation, and test with a fixed seed.
-- The scaler is fit on training accounts only.
-- The operating threshold is the validation threshold with the best F1.
-- Test labels are not used for training or threshold selection.
-- GraphSAGE and the baseline use the same split and the same test accounts.
-- The demo graph is transductive: message passing can see edges and unlabeled features of validation and test accounts. Labels of those accounts stay hidden. This is structural visibility, not label leakage.
-- The synthetic file is one observation window. The graph uses transactions at or before the dataset’s latest timestamp. A production system should rebuild the snapshot at prediction time and exclude later edges.
-
-Reported metrics: precision, recall, F1, PR-AUC / average precision, ROC-AUC, sampled precision-recall and ROC curves, Precision@K, Precision@10, confusion matrix, false-positive count, hard-negative false-positive rate, and a threshold sweep. Undefined metrics are shown as undefined. The published 20-seed report below was measured before the v2 feature set and should be read as the earlier benchmark, not as a new v2 score.
-
-Ring holdout is a separate check. One whole fraud ring is kept out of training and validation, together with a sample of negative accounts. The remaining accounts are split for training and threshold selection. `POST /api/datasets/{id}/ring-holdout` runs that check for a demo dataset that stores ring ids.
-
-Scoring a new file with a saved model, scaler, and threshold does not train and does not report precision or recall. A feature-name, scaler, or model-version mismatch is rejected.
-
-### 20-seed comparison
-
-`backend/scripts/seed_benchmark.py` trains both models on seeds 1 through 20 with 60 GraphSAGE epochs. Full tables are in `backend/reports/seed_benchmark.md`.
-
-On the easy preset, GraphSAGE held-out precision, recall, and PR-AUC were 1.0 on every seed. The Random Forest mean PR-AUC was 0.9752, and its worst recall was 0.2857.
-
-On the standard preset, GraphSAGE mean precision, recall, and PR-AUC were 0.9437, 0.8217, and 0.9525. The worst GraphSAGE seed was 0.6667 precision, 0.5000 recall, and 0.7909 PR-AUC. The Random Forest means were 0.5215, 0.6100, and 0.6550. On seeds 1, 2, and 19 the Random Forest recall was higher than GraphSAGE recall. The generator and the models were not retuned after those scores.
-
-Standard ring holdout kept GraphSAGE precision at 1.0 on these seeds. GraphSAGE recall averaged 0.8149, with a worst seed of 0.2222.
-
-### Why graph learning is included
-
-A per-account classifier can notice unusual amounts or counts, but a mule chain is defined by who pays whom, which devices are reused, and how funds move toward a cash-out. GraphSAGE updates an account representation with messages from those neighbors. The evaluation page shows both models on the same held-out accounts so the comparison is measurable rather than assumed.
-
-## Investigation assistant
-
-Set `LLM_API_KEY` only if you want model-written answers. The backend reads `.env` from the project root even when the API is started from `backend/`. Defaults are `LLM_PROVIDER=gemini`, `LLM_BASE_URL=https://generativelanguage.googleapis.com`, and `LLM_MODEL=gemini-2.5-flash`. If the provider rejects that model for a new key, set `LLM_MODEL` to the model name the provider returns. An OpenAI-compatible endpoint works with `LLM_PROVIDER=openai`. Without a key, or if the provider call fails, the assistant answers from stored results and built-in notes. The status indicator reports AI Connected, Knowledge Mode, or Service Unavailable. The assistant can look up stored accounts and rings, summarize the latest run, and explain the platform. It cannot confirm a case or change a payment decision. Create a Gemini key in Google AI Studio. Keep the key in `.env` or the process environment. Do not put it in frontend code.
-
-## Local setup
-
-Python 3.12 and Node 22 are sufficient.
-
-```bash
-cp .env.example .env
-python3 -m venv backend/.venv
-backend/.venv/bin/pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-backend/.venv/bin/pip install -r backend/requirements.txt
-cd backend && ../backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 43128
+```text
+NeuroTrace/
+│
+├── backend/
+│   ├── app/
+│   ├── requirements.txt
+│   └── scripts/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── samples/
+│
+├── docker-compose.yml
+├── .dockerignore
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-In another terminal:
+## 9. Installation and Setup
+
+### Prerequisites
+
+- Python 3.12
+- Node.js 22
+- npm
+- Git
+- Docker (optional)
+
+### Step 1: Clone the repository
 
 ```bash
+git clone https://github.com/kundanabaliwada/Graph-_Neural_Network_Based_Financial_Fraud_Ring_Detection.git
+cd Graph-_Neural_Network_Based_Financial_Fraud_Ring_Detection
+```
+
+### Step 2: Configure environment variables
+
+```bash
+copy .env.example .env
+```
+
+Configure the required variables in `.env` if needed.
+
+Never commit real API keys or credentials.
+
+### Step 3: Set up the backend
+
+From the repository root:
+
+```bash
+python -m venv backend/.venv
+```
+
+Activate the environment on Windows:
+
+```cmd
+backend\.venv\Scripts\activate
+```
+
+Install PyTorch CPU version:
+
+```bash
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+```
+
+Install backend dependencies:
+
+```bash
+python -m pip install -r backend/requirements.txt
+```
+
+Start the backend from the backend directory:
+
+```cmd
+cd backend
+python -m uvicorn app.main:app --host 127.0.0.1 --port 43128
+```
+
+Backend API:
+
+`http://127.0.0.1:43128`
+
+Swagger documentation:
+
+`http://127.0.0.1:43128/docs`
+
+### Step 4: Set up the frontend
+
+Open another terminal:
+
+```cmd
 cd frontend
 npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:43127`. The Vite dev server proxies `/api` to the backend.
+Open the frontend URL displayed by Vite in the terminal.
 
-## Docker
+## 10. Docker Deployment
 
-From the repository root:
+From the project root:
 
 ```bash
 docker compose up --build
 ```
 
-The first build installs the CPU PyTorch stack and can take several minutes. When both services are healthy:
+When the containers are healthy:
 
-- UI: `http://127.0.0.1:8080`
-- API health through the UI proxy: `http://127.0.0.1:8080/api/health`
-- API docs: `http://127.0.0.1:8080/docs`
+- Frontend: `http://127.0.0.1:8080`
+- Backend health: `http://127.0.0.1:8080/api/health`
+- API documentation: `http://127.0.0.1:8080/docs`
 
-Nginx serves the production frontend and proxies `/api` to the backend. Compose sets `DATA_DIR=/data` and `DATABASE_URL=sqlite:////data/neurotrace.db`. Compose also passes `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL` into the backend container from the host environment or the project `.env` file. The key is not copied into the frontend image.
-
-SQLite, uploaded datasets, and run artifacts persist in the `neurotrace-data` volume across container restarts. To stop the stack without deleting data:
+To stop the containers:
 
 ```bash
 docker compose down
 ```
 
-To delete the persisted database and start empty:
+## 11. API Endpoints
 
-```bash
-docker compose down -v
-```
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Health check |
+| POST | `/api/datasets/demo` | Generate demo dataset |
+| POST | `/api/datasets/upload` | Upload CSV dataset |
+| GET | `/api/datasets` | List datasets |
+| POST | `/api/runs` | Execute fraud detection |
+| GET | `/api/alerts` | Retrieve alerts |
+| GET | `/api/audit` | Retrieve audit history |
+| GET | `/api/overview` | Dashboard overview |
+| POST | `/api/assistant/chat` | Chat with AI assistant |
+| GET | `/api/assistant/status` | Check assistant status |
 
-If port 8080 is already in use, change the host port in `docker-compose.yml` and add that origin to `CORS_ORIGINS`.
+For the complete API documentation, access `/docs` after starting the backend.
 
-## Tests
+## 12. Investigation Assistant
 
-```bash
-cd backend && .venv/bin/pytest -q
-cd frontend && npm test
-```
+NeuroTrace includes an AI-assisted investigation interface.
 
-## API
+It can:
+- Explain stored account information.
+- Summarize fraud detection results.
+- Provide information about suspicious rings.
+- Explain platform functionality.
 
-Interactive docs: `/docs`.
+Model-generated responses require an external LLM API key. Without one, the assistant operates using stored results and built-in knowledge.
 
-- `GET /api/health`
-- `POST /api/datasets/demo` with optional `preset` of `standard` or `easy`
-- `POST /api/datasets/upload`
-- `GET /api/datasets`
-- `GET /api/datasets/{id}/preview`
-- `POST /api/datasets/{id}/validate`
-- `POST /api/datasets/{id}/ring-holdout`
-- `POST /api/runs` with optional `source_run_id` to score with a saved run
-- `GET /api/runs/{id}/metrics`
-- `GET /api/runs/{id}/threshold-sweep`
-- `GET /api/runs/{id}/graph`
-- `GET /api/runs/{id}/accounts/{account_id}`
-- `GET /api/runs/{id}/paths`
-- `GET /api/alerts`
-- `GET /api/alerts/{id}`
-- `POST /api/alerts/{id}/decision`
-- `POST /api/alerts/{id}/notes`
-- `GET /api/runs/{id}/cases`
-- `GET /api/runs/{id}/cases/{ring_id}`
-- `POST /api/runs/{id}/cases/{ring_id}/decision`
-- `GET /api/audit`
-- `GET /api/overview`
-- `GET /api/runs/{id}/transactions`
-- `GET /api/cases`
-- `POST /api/cases/{case_id}`
-- `POST /api/cases/{case_id}/notes`
-- `GET /api/policy` and `POST /api/policy`
-- `GET /api/auth/status` and `POST /api/auth/login`
-- `GET /api/assistant/status`
-- `POST /api/assistant/chat`
-- `GET /api/assistant/history` and `DELETE /api/assistant/history`
+Keep API keys in backend environment variables, never in frontend code.
 
-## Three-minute judge demo
+## 13. Limitations
 
-1. Open Overview and click **Load demo and run GraphSAGE**. The default demo is the standard preset.
-2. Open Evaluation and compare GraphSAGE with the Random Forest on the held-out test split. Move the threshold slider. **Evaluate a held-out ring** retrains both models with one ring left out.
-3. Open Ring cases, review a ring of 8, and confirm or dismiss it. Override one account if the ring decision should not apply to that account.
-4. Open Alerts, inspect the money path and shared devices, add a note, and dismiss the alert. Run detection again on the same demo seed and confirm the alert stays dismissed with its note.
-5. Open **View in Explorer** from the alert and confirm the same run, ring, and account are selected.
-6. On Data, upload an unlabeled CSV. Train on the labeled demo, then score the unlabeled file with that saved run. Evaluation should say precision and recall are not reported.
-7. Confirm the audit timeline recorded the decisions.
+- Synthetic datasets cannot fully represent real-world financial fraud.
+- GraphSAGE performance depends on graph quality and available features.
+- False positives may occur.
+- Detection is performed within the application request rather than through a separate job queue.
+- The prototype does not automatically block transactions or freeze accounts.
+- Model explanations are based on neighborhood context and engineered features.
+- Real-world deployment requires additional security, privacy, compliance, and scalability measures.
 
-## Deployment notes
+## 14. Responsible Use
 
-For a single VM, run Docker Compose behind HTTPS with a reverse proxy such as Caddy or Nginx. Keep the database volume on persistent disk. Set `CORS_ORIGINS` to the browser origin if the UI and API are hosted separately. If they are split, build the frontend with `VITE_API_BASE_URL` pointing at the API origin, and allow that origin in CORS. Do not commit `.env` files or database credentials.
+NeuroTrace is a fraud detection and investigation prototype.
 
-SQLite is the default for simple deployment. The SQLAlchemy models use portable column types so the same schema can move to PostgreSQL by changing `DATABASE_URL`.
+Model predictions should not be treated as definitive evidence of criminal activity. Human investigators must review alerts and supporting evidence before making decisions.
 
-## Responsible use
+The application does not execute financial transactions or automatically block accounts.
 
-NeuroTrace is a prototype decision-support tool. Synthetic labels and model outputs are not proof of fraud. Require human review before any real-world action. The application does not block accounts or move money.
+## 15. Future Enhancements
 
-## Not finished or not rechecked here
+- Real-time transaction stream processing.
+- PostgreSQL integration.
+- Scalable graph database integration.
+- Advanced graph explanation techniques.
+- Automated background model training.
+- Improved model monitoring and drift detection.
+- Role-based access control and stronger authentication.
+- Production-grade deployment and security.
 
-- The 20-seed report covers seeds 1 through 20 at 60 epochs. It is not a claim about other seeds or about real payment data.
-- Ring holdout needs stored ring ids. Uploaded files are rejected for that check.
-- Docker images are not rebuilt by this note. A running container keeps the previous build until it is rebuilt.
-- The app recommends `BLOCK`, `HOLD`, or `ALLOWED`. It does not stop a payment or move money.
-- Detection still runs inside the request. There is no separate job queue.
-- GraphSAGE explanations use neighborhood context and feature gaps. GNNExplainer is not included.
-- Local password sign-in stays off unless `AUTH_REQUIRED=true` and role passwords are set.
-- NeuroTrace AI writes model prose only when `LLM_API_KEY` is set. Otherwise it returns retrieved facts.
-- Connected components still assign ring ids. Louvain communities and the ring risk score are evidence. A group is not labeled a confirmed fraud ring from connectivity alone.
+## 16. Screenshots
 
-## Screenshots
+Add screenshots of the following modules after running the application:
 
-After the stack is running, capture Overview, Evaluation, Ring cases, Ring Explorer, and Alerts from the browser. Those screens read live API results rather than static mock metrics.
+- Dashboard Overview
+- Fraud Detection Results
+- Model Evaluation
+- Fraud Ring Investigation
+- Transaction Graph Explorer
+- Alerts and Audit History
+- AI Investigation Assistant
+
+## 17. Contributors
+
+**Project:** Graph Neural Network-Based Financial Fraud Ring Detection
+
+**Repository:** [GitHub Repository](https://github.com/kundanabaliwada/Graph-_Neural_Network_Based_Financial_Fraud_Ring_Detection)
+
+---
+
+**NeuroTrace – Detecting suspicious financial networks through Graph Neural Networks and intelligent investigation.**
