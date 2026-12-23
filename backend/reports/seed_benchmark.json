@@ -1,0 +1,1263 @@
+{
+  "note": "Thresholds were selected on validation data only. These figures are synthetic and are not banking accuracy.",
+  "easy": {
+    "preset": "easy",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "epochs_ring_holdout": 60,
+    "account_split": {
+      "graphsage": {
+        "precision": {
+          "mean": 1.0,
+          "worst": 1.0
+        },
+        "recall": {
+          "mean": 1.0,
+          "worst": 1.0
+        },
+        "pr_auc": {
+          "mean": 1.0,
+          "worst": 1.0
+        }
+      },
+      "baseline": {
+        "precision": {
+          "mean": 0.934,
+          "worst": 0.8
+        },
+        "recall": {
+          "mean": 0.8488,
+          "worst": 0.2857
+        },
+        "pr_auc": {
+          "mean": 0.9752,
+          "worst": 0.8917
+        }
+      }
+    },
+    "ring_holdout": {
+      "graphsage": {
+        "precision": {
+          "mean": 1.0,
+          "worst": 1.0
+        },
+        "recall": {
+          "mean": 0.9938,
+          "worst": 0.875
+        },
+        "pr_auc": {
+          "mean": 1.0,
+          "worst": 1.0
+        }
+      },
+      "baseline": {
+        "precision": {
+          "mean": 0.9833,
+          "worst": 0.8889
+        },
+        "recall": {
+          "mean": 0.875,
+          "worst": 0.5
+        },
+        "pr_auc": {
+          "mean": 0.9959,
+          "worst": 0.9318
+        }
+      }
+    },
+    "account_rows": [
+      {
+        "seed": 1,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "pr_auc": 0.8917233560090703
+        }
+      },
+      {
+        "seed": 2,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.976190476190476
+        }
+      },
+      {
+        "seed": 3,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.915079365079365
+        }
+      },
+      {
+        "seed": 4,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 5,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 6,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.915079365079365
+        }
+      },
+      {
+        "seed": 7,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        }
+      },
+      {
+        "seed": 8,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "pr_auc": 0.9999999999999998
+        }
+      },
+      {
+        "seed": 9,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 10,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 11,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7142857142857143,
+          "pr_auc": 0.9617346938775508
+        }
+      },
+      {
+        "seed": 12,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999999
+        }
+      },
+      {
+        "seed": 13,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 14,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999999
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        }
+      },
+      {
+        "seed": 15,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "pr_auc": 0.9484126984126984
+        }
+      },
+      {
+        "seed": 16,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7142857142857143,
+          "pr_auc": 0.947845804988662
+        }
+      },
+      {
+        "seed": 17,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999999
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 18,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "pr_auc": 0.9484126984126984
+        }
+      },
+      {
+        "seed": 19,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999999
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        }
+      },
+      {
+        "seed": 20,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 0.9999999999999998
+        }
+      }
+    ],
+    "ring_rows": [
+      {
+        "seed": 1,
+        "held_out_ring": "RING-2",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 2,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 3,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 4,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 5,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 6,
+        "held_out_ring": "RING-2",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 7,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 8,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 9,
+        "held_out_ring": "RING-2",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 10,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 11,
+        "held_out_ring": "RING-1",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 12,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 13,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 14,
+        "held_out_ring": "RING-1",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 15,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 16,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 0.9861111111111112
+        }
+      },
+      {
+        "seed": 17,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "pr_auc": 0.9317956349206349
+        }
+      },
+      {
+        "seed": 18,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 19,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 20,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        }
+      }
+    ]
+  },
+  "standard": {
+    "preset": "standard",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "epochs_ring_holdout": 60,
+    "account_split": {
+      "graphsage": {
+        "precision": {
+          "mean": 0.9437,
+          "worst": 0.6667
+        },
+        "recall": {
+          "mean": 0.8217,
+          "worst": 0.5
+        },
+        "pr_auc": {
+          "mean": 0.9525,
+          "worst": 0.7909
+        }
+      },
+      "baseline": {
+        "precision": {
+          "mean": 0.5215,
+          "worst": 0.1667
+        },
+        "recall": {
+          "mean": 0.61,
+          "worst": 0.2
+        },
+        "pr_auc": {
+          "mean": 0.655,
+          "worst": 0.2794
+        }
+      }
+    },
+    "ring_holdout": {
+      "graphsage": {
+        "precision": {
+          "mean": 1.0,
+          "worst": 1.0
+        },
+        "recall": {
+          "mean": 0.8149,
+          "worst": 0.2222
+        },
+        "pr_auc": {
+          "mean": 0.9936,
+          "worst": 0.9429
+        }
+      },
+      "baseline": {
+        "precision": {
+          "mean": 0.9487,
+          "worst": 0.6667
+        },
+        "recall": {
+          "mean": 0.5692,
+          "worst": 0.1111
+        },
+        "pr_auc": {
+          "mean": 0.924,
+          "worst": 0.7028
+        }
+      }
+    },
+    "account_rows": [
+      {
+        "seed": 1,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "pr_auc": 0.9102564102564102
+        },
+        "baseline": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.7664835164835165
+        }
+      },
+      {
+        "seed": 2,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "pr_auc": 0.7909090909090908
+        },
+        "baseline": {
+          "precision": 0.19047619047619047,
+          "recall": 0.8,
+          "pr_auc": 0.6344827586206896
+        }
+      },
+      {
+        "seed": 3,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "pr_auc": 0.925
+        },
+        "baseline": {
+          "precision": 0.26666666666666666,
+          "recall": 0.8,
+          "pr_auc": 0.6276190476190476
+        }
+      },
+      {
+        "seed": 4,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "pr_auc": 0.8833333333333333
+        }
+      },
+      {
+        "seed": 5,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.8277777777777777
+        }
+      },
+      {
+        "seed": 6,
+        "graphsage": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "pr_auc": 0.9666666666666666
+        },
+        "baseline": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "pr_auc": 0.9428571428571428
+        }
+      },
+      {
+        "seed": 7,
+        "graphsage": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.7999999999999999
+        },
+        "baseline": {
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "pr_auc": 0.4888792028380129
+        }
+      },
+      {
+        "seed": 8,
+        "graphsage": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "pr_auc": 0.7424242424242424
+        }
+      },
+      {
+        "seed": 9,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.2,
+          "recall": 0.8,
+          "pr_auc": 0.6898989898989898
+        }
+      },
+      {
+        "seed": 10,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.9761904761904762
+        },
+        "baseline": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "pr_auc": 0.736111111111111
+        }
+      },
+      {
+        "seed": 11,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.625,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.848611111111111
+        }
+      },
+      {
+        "seed": 12,
+        "graphsage": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.3,
+          "recall": 1.0,
+          "pr_auc": 0.5694444444444444
+        }
+      },
+      {
+        "seed": 13,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.16666666666666666,
+          "recall": 0.2,
+          "pr_auc": 0.2793820558526441
+        }
+      },
+      {
+        "seed": 14,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.3,
+          "recall": 1.0,
+          "pr_auc": 0.49444444444444446
+        }
+      },
+      {
+        "seed": 15,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "pr_auc": 0.6968253968253968
+        }
+      },
+      {
+        "seed": 16,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.9166666666666666
+        },
+        "baseline": {
+          "precision": 0.36363636363636365,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.7513888888888889
+        }
+      },
+      {
+        "seed": 17,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "pr_auc": 0.5454469507101085
+        }
+      },
+      {
+        "seed": 18,
+        "graphsage": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "pr_auc": 0.9666666666666666
+        },
+        "baseline": {
+          "precision": 0.4,
+          "recall": 0.4,
+          "pr_auc": 0.3231159420289855
+        }
+      },
+      {
+        "seed": 19,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.892156862745098
+        },
+        "baseline": {
+          "precision": 0.35714285714285715,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.6646825396825397
+        }
+      },
+      {
+        "seed": 20,
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.9047619047619047
+        },
+        "baseline": {
+          "precision": 0.4444444444444444,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.5866415504573399
+        }
+      }
+    ],
+    "ring_rows": [
+      {
+        "seed": 1,
+        "held_out_ring": "RING-2",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 2,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 3,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "pr_auc": 0.9428571428571428
+        }
+      },
+      {
+        "seed": 4,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "pr_auc": 0.860614077280744
+        }
+      },
+      {
+        "seed": 5,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 6,
+        "held_out_ring": "RING-2",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.9333333333333333
+        }
+      },
+      {
+        "seed": 7,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "pr_auc": 0.7861904761904761
+        }
+      },
+      {
+        "seed": 8,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "pr_auc": 0.9603174603174602
+        }
+      },
+      {
+        "seed": 9,
+        "held_out_ring": "RING-2",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "pr_auc": 0.7027777777777778
+        }
+      },
+      {
+        "seed": 10,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "pr_auc": 0.925
+        }
+      },
+      {
+        "seed": 11,
+        "held_out_ring": "RING-1",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "pr_auc": 0.8956845238095238
+        }
+      },
+      {
+        "seed": 12,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.9797979797979799
+        }
+      },
+      {
+        "seed": 13,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "pr_auc": 0.81
+        }
+      },
+      {
+        "seed": 14,
+        "held_out_ring": "RING-1",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "pr_auc": 0.959375
+        }
+      },
+      {
+        "seed": 15,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "pr_auc": 1.0
+        }
+      },
+      {
+        "seed": 16,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.2222222222222222,
+          "pr_auc": 0.9626543209876544
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "pr_auc": 0.8782627865961199
+        }
+      },
+      {
+        "seed": 17,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "pr_auc": 0.9626543209876544
+        }
+      },
+      {
+        "seed": 18,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "pr_auc": 0.9428571428571428
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "pr_auc": 0.9028571428571428
+        }
+      },
+      {
+        "seed": 19,
+        "held_out_ring": "RING-3",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "pr_auc": 1.0
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "pr_auc": 0.9797979797979799
+        }
+      },
+      {
+        "seed": 20,
+        "held_out_ring": "RING-4",
+        "graphsage": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "pr_auc": 0.9666666666666666
+        },
+        "baseline": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "pr_auc": 1.0
+        }
+      }
+    ]
+  }
+}

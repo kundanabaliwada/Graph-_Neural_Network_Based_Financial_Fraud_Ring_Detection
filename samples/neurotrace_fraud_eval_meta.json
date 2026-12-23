@@ -1,0 +1,41 @@
+{
+  "seed": 7,
+  "name": "NeuroTrace fraud success and failure evaluation",
+  "rows": 1517,
+  "fraud_rows": 40,
+  "legitimate_rows": 1477,
+  "fraud_accounts": [
+    "ACC-H01",
+    "ACC-H02",
+    "ACC-H03",
+    "ACC-H04",
+    "ACC-H05",
+    "ACC-H06",
+    "ACC-S01",
+    "ACC-S02",
+    "ACC-S03",
+    "ACC-S04",
+    "ACC-S05",
+    "ACC-S06",
+    "ACC-S07",
+    "ACC-S08",
+    "ACC-X01",
+    "ACC-X02",
+    "ACC-X03",
+    "ACC-X04",
+    "ACC-X05"
+  ],
+  "scenarios": {
+    "ordinary_retail": 1036,
+    "merchant_settlement": 216,
+    "fraud_cover_payment": 155,
+    "fraud_completed_obvious": 32,
+    "friend_circle_lookalike": 32,
+    "payroll": 20,
+    "family_device_share": 18,
+    "fraud_attempt_failed": 5,
+    "fraud_completed_stealth": 3
+  },
+  "label_rule": "is_fraud=1 marks a planted completed fraud transfer or a planted failed fraud attempt. Cover payments and ordinary activity are 0. An uploaded account becomes positive if it sends or receives a fraud-labeled row.",
+  "limitations": "These are simulated labels for testing NeuroTrace. They are not evidence that a real account committed fraud. expected_detection is a test intention, not a measured model result."
+}

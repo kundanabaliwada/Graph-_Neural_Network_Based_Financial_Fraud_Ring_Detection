@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --bg-elev: #0d1b2e;
+  --bg-card: #10233a;
+  --bg-input: #0b1a2c;
+  --bg-hover: #163252;
+  --line: #1e3a5f;
+  --text: #e7eef8;
+  --text-soft: #c5d5ea;
+  --muted: #93a8c3;
+  --cyan: #3ec6d8;
+  --blue: #4d8dff;
+  --amber: #e0a15a;
+  --red: #e06a6a;
+  --green: #5dcaa5;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f7fafc;
+  --bg-hover: #e7eef6;
+  --line: #d5e0ec;
+  --text: #122033;
+  --text-soft: #31465f;
+  --muted: #5d7188;
+  --cyan: #0f7f92;
+  --blue: #2f62c4;
+  --amber: #9a6414;
+  --red: #b42318;
+  --green: #0f7a56;
+  --shadow: 0 8px 24px rgba(18, 32, 51, 0.08);
+}
+
+html, body, #root {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body { margin: 0; }
+* { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+
+.nt-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.nt-card:hover { border-color: color-mix(in srgb, var(--cyan) 45%, var(--line)); }
+.nt-muted { color: var(--muted); }
+.risk-high { color: var(--red); }
+.risk-mid { color: var(--amber); }
+.risk-low { color: var(--green); }
+
+.nt-enter { animation: nt-rise 280ms ease both; }
+@keyframes nt-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.nt-skeleton {
+  background: linear-gradient(90deg, var(--bg-hover), var(--bg-card), var(--bg-hover));
+  background-size: 200% 100%;
+  animation: nt-shimmer 1.2s linear infinite;
+}
+@keyframes nt-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.nt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cyan);
+  animation: nt-pulse 900ms ease-in-out infinite;
+}
+@keyframes nt-pulse {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
