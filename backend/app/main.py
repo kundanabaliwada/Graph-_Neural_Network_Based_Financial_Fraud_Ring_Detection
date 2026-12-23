@@ -26,18 +26,43 @@ app.add_middleware(
 )
 
 
+
 @app.middleware("http")
 async def csrf_guard(request: Request, call_next):
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         site = request.headers.get("sec-fetch-site")
+        origin = request.headers.get("origin")
+
         if site is not None and site not in {"same-origin", "none"}:
-            return JSONResponse(status_code=403, content={"detail": "Cross-site request refused."})
-    if settings.auth_required and request.url.path.startswith("/api/") and request.url.path not in {"/api/health", "/api/auth/login", "/api/auth/status"}:
-        minimum = "viewer" if request.method in {"GET", "OPTIONS"} else "investigator"
+            # Permit cross-site requests only from configured trusted origins.
+            if origin not in settings.cors_origin_list:
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "Cross-site request refused."}
+                )
+
+    if (
+        settings.auth_required
+        and request.url.path.startswith("/api/")
+        and request.url.path not in {
+            "/api/health",
+            "/api/auth/login",
+            "/api/auth/status",
+        }
+    ):
+        minimum = (
+            "viewer"
+            if request.method in {"GET", "OPTIONS"}
+            else "investigator"
+        )
         try:
             require_role(request, minimum)
         except StarletteHTTPException as exc:
-            return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+            return JSONResponse(
+                status_code=exc.status_code,
+                content={"detail": exc.detail},
+            )
+
     return await call_next(request)
 
 
